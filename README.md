@@ -13,7 +13,7 @@ Flux for now is strictly LINUX only.
 $ flux -h
 usage: flux [-flags] <c/c++ file>
 flags: \n
-    -h               prompts help; will ignore preceding flags; will be ignored if used in a flux command.
+    -h               prompts this message; is ignored if not called first.
                      (usage: flux -h)
     -s               don't automatically delete executable.\n"
     -gc={-options;}  set flags for C compiler (gcc), separated with a semicolon.
