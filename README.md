@@ -1,7 +1,10 @@
 # _FLUX_
 
 This program is a shortcut to __Compile__ and __Run__ your C/C++ File. It also can receive compiler flags or options for the compiler (gcc/g++).
+
+Flux for now is strictly LINUX only.
 ##
+#### How to add as command to bash:
 ```console
 $ flux -h
 usage: flux [-flags] <c/c++ file>
