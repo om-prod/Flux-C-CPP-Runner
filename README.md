@@ -12,13 +12,12 @@ Flux for now is strictly LINUX only.
 ```console
 $ flux -h
 usage: flux [-flags] <c/c++ file>
-flags: \n
+flags:
     -h               prompts this message; is ignored if not called first.
                      (usage: flux -h)
-    -s               don't automatically delete executable.\n"
+    -s               don't automatically delete executable.
     -gc={-options;}  set flags for C compiler (gcc), separated with a semicolon.
     -gp={-options;}  set flags for C++ compiler (g++), separated with a semicolon
-
 ```
 
 ### Credits to @Pabl95789 (Pabl0) on Roblox for the name suggestion
