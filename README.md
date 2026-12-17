@@ -1,0 +1,18 @@
+# _FLUX_
+
+This program is a shortcut to __Compile__ and __Run__ your C/C++ File. It also can receive compiler flags or options for the compiler (gcc/g++).
+##
+```console
+$ flux -h
+usage: flux [-flags] <c/c++ file>
+flags: \n
+    -h               prompts help; will ignore preceding flags; will be ignored if used in a flux command.
+                     (usage: flux -h)
+    -s               don't automatically delete executable.\n"
+    -gc={-options;}  set flags for C compiler (gcc), separated with a semicolon.
+    -gp={-options;}  set flags for C++ compiler (g++), separated with a semicolon
+
+```
+
+### Credits to @Pabl95789 (Pabl0) on Roblox for the name suggestion
+![pablo](https://i.imageupload.app/c98139842c288caf969f.png)
