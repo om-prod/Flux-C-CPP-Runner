@@ -20,6 +20,30 @@ flags:
     -nh               don't add (./) to beginning of executable name to hide.
     -nd               don't automatically delete executable.
 ```
+### Code Flow:
+```flow
+flux add_two_num.cpp 10 20
+           ↓
+delete always: true
+hidden always: true
+file name (full):     add_two_num.cpp
+file name (stripped): add_two_num
+file extension:       cpp
+arguments: 10, 20
+           ↓
+    (Compiler String)
+
+g++ -o .add_two_num add_two_num.cpp && ./.add_two_num
+           ↓
+    (Add the arguments)
+
+g++ -o .add_two_num add_two_num.cpp && ./.add_two_num 10 20
+           ↓
+    (Run using system())
+
+system(Compiler String)
+system(delete file)
+```
 
 ### Credits to @Pabl95789 (Pabl0) on Roblox for the name suggestion
 ![pablo](https://i.imageupload.app/c98139842c288caf969f.png)
