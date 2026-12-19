@@ -11,8 +11,8 @@ void usage_message() {
 	          << "flags: \n"
 	          << "    -h               prompts this message; is ignored if not called first.\n"
 	          << "                     (usage: flux -h)\n"
-	          << "    -nh               don't add (./) to beginning of executable name to hide.\n"
-	          << "    -nd               don't automatically delete executable.\n";	
+	          << "    -nh              don't add (./) to beginning of executable name to hide.\n"
+	          << "    -nd              don't automatically delete executable.\n";	
 
 	exit(0);
 }
