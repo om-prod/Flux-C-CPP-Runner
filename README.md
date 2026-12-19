@@ -16,6 +16,7 @@ flags:
     -h               prompts this message; is ignored if not called first.
                      (usage: flux -h)
     -s               don't automatically delete executable.
+    -arg={args;}     gives the executable arguments.
     -gc={-options;}  set flags for C compiler (gcc), separated with a semicolon.
     -gp={-options;}  set flags for C++ compiler (g++), separated with a semicolon
 ```
