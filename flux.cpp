@@ -5,26 +5,28 @@
 // -gc={-options,}  set flags for C compiler (gcc), separated with a comma
 // -gp={-options,}  set flags for C++ compiler (g++), separated with a comma
 
+// TODO: -o if file is set to not be deleted, this flag 
+// allows for a redirection of the executable's location.
+
 void usage_message() {
 	std::cout << "usage:   flux [-options/flags] <c/c++ file> [arguments]\n"
 			  << "example: \"flux tree.cpp 10\" or \"flux -s tictactoe.c\"\n"
 	          << "flags: \n"
 	          << "    -h               prompts this message; is ignored if not called first.\n"
 	          << "                     (usage: flux -h)\n"
-	          << "    -nh              don't add (./) to beginning of executable name to hide.\n"
-	          << "    -nd              don't automatically delete executable.\n";	
+	          << "    -dh              don't add (./) to beginning of executable name to hide.\n"
+	          << "    -dd              don't automatically delete executable.\n";	
 
 	exit(0);
 }
 
 std::string create_compile_string(bool hidden, std::string fname_s, std::string fname, std::string compiler);
-void        execute(bool do_delete, bool hidden, std::string compile_string, std::string fname_s);
+void        execute(bool do_delete, bool hidden, std::string compile_string, std::string fname_s),
+            error_message(std::string err_msg, int arg_count);
 
 int main(int argc, char* argv[]) {
-	if(argc <= 1) {
-		std::cerr << "error: no flags nor file detected\n";
-		usage_message();
-	}
+	if(argc <= 1)
+		error_message("absolute emptiness", -1);
 
 	std::vector<std::string> arguments;
 	
@@ -43,36 +45,40 @@ int main(int argc, char* argv[]) {
  		std::string elem(argv[i]);
 
  		if(elem.at(0) == '-' && !file_detected){
- 			if(elem.size() == 1){
-				std::cerr << "error: no preceding flag detected\n";
- 				usage_message();
- 			}
+ 			if(elem.size() == 1)
+ 				error_message("no preceding flag detected", i);
 
- 			if(elem == "-nd"){
+ 			if(elem == "-dd"){
  				delete_always = false;
  				continue;
  			}
-
- 			if(elem == "-nh"){
+ 			else if(elem == "-dh"){
  				hide_file_always = false;
  				continue;
+ 			}
+ 			else{
+ 				std::string err_msg = "unknown flag detected: " + elem;
+ 				error_message(err_msg, i);
  			}
  		}
  		else{
  			if(!file_detected){
  				size_t last_dot_index = (size_t) elem.rfind('.');
+ 				size_t last_forwardslash = (size_t) elem.find_last_of('/'); 
 	
  				if(last_dot_index > elem.size()){
- 					std::cerr << "error: file has no extension\n";
- 					usage_message();
+ 					std::string err_msg = "file has no extension or flag has no prefix '-' : " + elem;
+ 					error_message(err_msg, i);
  				}
  				else if(last_dot_index+1 == elem.size()){
- 					std::cerr << "error: missing extension\n";
- 					usage_message();
+ 					error_message("missing extension", i);
+ 				}
+ 				else if(last_forwardslash+1 == elem.size()){
+ 					error_message("invalid file, executable ends with '/'", i);
  				}
 
  				file_name = elem;
- 				file_name_stripped = elem.substr(0, last_dot_index);
+ 				file_name_stripped = elem.substr(last_forwardslash+1, last_dot_index);
  				file_type = elem.substr(last_dot_index+1, elem.size()-1);
  				file_detected = true;
  			}
@@ -143,5 +149,16 @@ void execute(bool do_delete, bool hidden, std::string compile_string, std::strin
 	}
 	else{
 		system(compile_string.c_str());
+	}
+}
+
+void error_message(std::string err_msg, int arg_count){	
+	if(arg_count >= 0){
+		std::cerr << "error on arg (" << arg_count << "): " <<  err_msg << std::endl;
+		usage_message();	
+	}
+	else{
+		std::cerr << "error: " <<  err_msg << std::endl;
+		usage_message();	
 	}
 }
