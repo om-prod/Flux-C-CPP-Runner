@@ -2,7 +2,7 @@ Release (12/19/26):
  release*
 
 (12/24/26):
-- Error messages are set in a function rather than individually using std::cerr. The message now contains which argument is to blame.
+- Error messages is now written as a function rather than individually using std::cerr. The message now contains which argument (argument count) is to blame.
 - Running and compiling program files outside the program directory is now allowed, if -dd (don't delete executable) is used, the executable will be at the program directory and not outside the directory. example: "flux foo/hoo/program.c"
 - Error handling on invalid flags.
 - "-nh" and "-nd" flags renamed to "-dh" and "-dd". Personal preference.
