@@ -65,7 +65,7 @@ int main(int argc, char* argv[]) {
  		else{
  			if(!file_detected){
  				size_t last_dot_index = elem.rfind('.');
- 				size_t last_forwardslash = elem.find_last_of('/'); 
+ 				size_t last_forwardslash = elem.find_last_of('/');
 	
  				if(last_dot_index > elem.size()){
  					std::string err_msg = "file has no extension or flag has no prefix '-' : " + elem;
@@ -135,7 +135,7 @@ std::string create_compile_string(bool hidden, std::string fname_s, std::string 
 }
 
 void execute(bool do_delete, bool hidden, std::string compile_string, std::string fname_s){
-	std::vector<std::string> stack;
+	// TODO: "std::vector<std::string> stack;"
 
 	if(do_delete){
 		std::string delete_string; 
