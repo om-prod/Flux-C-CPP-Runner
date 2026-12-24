@@ -75,7 +75,7 @@ int main(int argc, char* argv[]) {
  					error_message("missing extension", i);
  				}
  				else if(last_forwardslash+1 == elem.size()){
- 					error_message("invalid file, executable ends with '/'", i);
+ 					error_message("invalid file, file ends with '/'", i);
  				}
 
  				file_name = elem;
