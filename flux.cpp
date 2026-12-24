@@ -5,17 +5,18 @@
 // -gc={-options,}  set flags for C compiler (gcc), separated with a comma
 // -gp={-options,}  set flags for C++ compiler (g++), separated with a comma
 
-// TODO: -o if file is set to not be deleted, this flag 
+// TODO: -D if file is set to not be deleted, this flag 
 // allows for a redirection of the executable's location.
+// flux -d .../path
 
 void usage_message() {
 	std::cout << "usage:   flux [-options/flags] <c/c++ file> [arguments]\n"
 			  << "example: \"flux tree.cpp 10\" or \"flux -s tictactoe.c\"\n"
 	          << "flags: \n"
 	          << "    -h               prompts this message; is ignored if not called first.\n"
-	          << "                     (usage: flux -h)\n"
-	          << "    -dh              don't add (./) to beginning of executable name to hide.\n"
-	          << "    -dd              don't automatically delete executable.\n";	
+	          << "                     (usage: flux -H)\n"
+	          << "    -nh              don't add (./) to beginning of executable name to hide.\n"
+	          << "    -nd              don't automatically delete executable.\n";	
 
 	exit(0);
 }
@@ -38,7 +39,7 @@ int main(int argc, char* argv[]) {
 	std::string file_name;
 	std::string file_type;
 
-	if(first_arg == "-h") 
+	if(first_arg == "-h" || first_arg == "--help") 
 		usage_message();
 
 	for(size_t i = 1; i < argc; i++){
@@ -48,11 +49,11 @@ int main(int argc, char* argv[]) {
  			if(elem.size() == 1)
  				error_message("no preceding flag detected", i);
 
- 			if(elem == "-dd"){
+ 			if(elem == "-nd"){
  				delete_always = false;
  				continue;
  			}
- 			else if(elem == "-dh"){
+ 			else if(elem == "-nh"){
  				hide_file_always = false;
  				continue;
  			}
@@ -63,8 +64,8 @@ int main(int argc, char* argv[]) {
  		}
  		else{
  			if(!file_detected){
- 				size_t last_dot_index = (size_t) elem.rfind('.');
- 				size_t last_forwardslash = (size_t) elem.find_last_of('/'); 
+ 				size_t last_dot_index = elem.rfind('.');
+ 				size_t last_forwardslash = elem.find_last_of('/'); 
 	
  				if(last_dot_index > elem.size()){
  					std::string err_msg = "file has no extension or flag has no prefix '-' : " + elem;
@@ -134,6 +135,8 @@ std::string create_compile_string(bool hidden, std::string fname_s, std::string 
 }
 
 void execute(bool do_delete, bool hidden, std::string compile_string, std::string fname_s){
+	std::vector<std::string> stack;
+
 	if(do_delete){
 		std::string delete_string; 
 		

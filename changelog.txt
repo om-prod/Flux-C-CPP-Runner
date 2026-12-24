@@ -6,3 +6,5 @@ Release (12/19/26):
 - Running and compiling program files outside the program directory is now allowed, if -dd (don't delete executable) is used, the executable will be at the program directory and not outside the directory. example: "flux foo/hoo/program.c"
 - Error handling on invalid flags.
 - "-nh" and "-nd" flags renamed to "-dh" and "-dd". Personal preference.
+
+- flags reverted back.

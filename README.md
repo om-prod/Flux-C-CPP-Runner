@@ -15,10 +15,10 @@ $ flux -h
 usage:   flux [-flag/s] <c/c++ file> [arguments]
 example: "flux tree.cpp 10" or "flux -s tictactoe.c"
 flags:
-    -h               prompts this message; is ignored if not called first.
-                     (usage: flux -h)
-    -dh              don't add (./) to beginning of executable name to hide.
-    -dd              don't automatically delete executable.
+    -H        prompts this message; is ignored if not called first.
+              (usage: flux -h)
+    -nh        don't add (./) to beginning of executable name to hide.
+    -nd        don't automatically delete executable.
 ```
 ### Code Flow:
 ```flow
