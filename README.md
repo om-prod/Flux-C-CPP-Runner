@@ -19,6 +19,11 @@ flags:
               (usage: flux -h)
     -nh        don't add (./) to beginning of executable name to hide.
     -nd        don't automatically delete executable.
+    -d <path>        redirect executable's location.
+                     (warning: path is not checked. Be cautious. Will exit if mv command fails)
+    -vs              prints the command stack.
+    -as <number>     sets max argument printable to be what great number is given
+                     (default max: 5)
 ```
 ### Code Flow:
 ```flow
