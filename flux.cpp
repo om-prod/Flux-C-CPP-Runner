@@ -250,7 +250,7 @@ void evaluate_args(char* values[], int count){
  					}
  				}
  				else{
- 					error_message("number not found; min: 6, max: 100", i);
+ 					error_message("number not set; min: 6, max: 100", i);
  				}
  			}
  			else if(elem == "-d"){
